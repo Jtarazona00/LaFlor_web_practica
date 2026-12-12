@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar Pedido — La Flor</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo">
+      <div class="navbar__logo-icon">🌹</div>
+      <div class="navbar__logo-text">
+        <strong>LA FLOR</strong><span>Panadería · Pastelería · Cafetería</span>
+      </div>
+    </a>
+    <nav class="navbar__nav">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="locales.html">Locales</a>
+    </nav>
+    <div class="navbar__actions">
+      <button id="cart-toggle-btn" class="cart-btn">
+        🛒 <span class="cart-count hidden">0</span>
+      </button>
+      <button class="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">🏠 Inicio</a>
+  <a href="catalogo.html">🛍️ Catálogo</a>
+  <a href="locales.html">📍 Locales</a>
+</div>
+
+<div class="page-content">
+  <div class="page-hero">
+    <h1>🧾 Finalizar Pedido</h1>
+    <p>Completa tus datos para procesar tu compra</p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+
+      <div style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--color-text-lt);margin-bottom:var(--gap-lg)">
+        <a href="catalogo.html" style="color:var(--color-primary);font-weight:700">← Volver al catálogo</a>
+        <span>·</span><span>Checkout</span>
+      </div>
+
+      <form id="checkout-form" novalidate>
+        <div class="checkout-grid">
+
+          <!-- ── COLUMNA IZQUIERDA ────────────────────────── -->
+          <div>
+
+            <!-- TIPO COMPROBANTE -->
+            <div class="checkout-card">
+              <h3>🧾 Tipo de comprobante</h3>
+              <div class="comprobante-toggle">
+                <button type="button" class="comprobante-btn active" data-tipo="1">
+                  <span class="ico">📄</span>
+                  <span style="font-size:.88rem">Boleta de venta</span>
+                  <span style="font-size:.72rem;opacity:.65;font-weight:600">Persona natural</span>
+                </button>
+                <button type="button" class="comprobante-btn" data-tipo="2">
+                  <span class="ico">🏢</span>
+                  <span style="font-size:.88rem">Factura</span>
+                  <span style="font-size:.72rem;opacity:.65;font-weight:600">Empresa / RUC</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- DATOS DEL CLIENTE -->
+            <div class="checkout-card">
+              <h3>👤 Datos del cliente</h3>
+
+              <!-- Tipo documento -->
+              <div class="form-group" style="margin-bottom:var(--gap-md)">
+                <label>Tipo de documento</label>
+                <div style="display:flex;gap:8px">
+                  <button type="button" class="comprobante-btn doc-btn active" data-tipo="1" style="padding:8px 12px;flex:1">
+                    <span style="font-size:.88rem">🪪 DNI</span>
+                  </button>
+                  <button type="button" class="comprobante-btn doc-btn" data-tipo="2" style="padding:8px 12px;flex:1">
+                    <span style="font-size:.88rem">🏢 RUC</span>
+                  </button>
+                  <button type="button" class="comprobante-btn doc-btn" data-tipo="0" style="padding:8px 12px;flex:1">
+                    <span style="font-size:.88rem">📋 Otro</span>
+                  </button>
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-md)" class="datos-grid">
+                <!-- Documento con botón buscar -->
+                <div class="form-group" style="grid-column:1/-1">
+                  <label>Número de documento</label>
+                  <div style="display:flex;gap:6px">
+                    <input type="text" id="numero-documento" class="form-control" placeholder="Ej: 45781234" maxlength="8" inputmode="numeric" style="flex:1">
+                    <button type="button" id="btn-buscar-doc" class="btn btn-accent" style="white-space:nowrap;padding:8px 14px;font-size:.82rem">
+                      🔍 Buscar DNI
+                    </button>
+                  </div>
+                  <span class="form-error" id="numero-documento-err"></span>
+                  <span style="font-size:.72rem;color:var(--color-text-lt);margin-top:2px">💡 Ingresa el DNI o RUC y presiona "Buscar" para autocompletar el nombre</span>
+                </div>
+
+                <div class="form-group" style="grid-column:1/-1">
+                  <label>Nombre completo / Razón social</label>
+                  <input type="text" id="nombre-cliente" class="form-control" placeholder="Ej: Juan Pérez García" autocomplete="name">
+                  <span class="form-error" id="nombre-cliente-err"></span>
+                </div>
+                <div class="form-group">
+                  <label>Celular</label>
+                  <input type="tel" id="celular-cliente" class="form-control" placeholder="Ej: 987654321" maxlength="9" inputmode="numeric">
+                  <span class="form-error" id="celular-cliente-err"></span>
+                </div>
+                <div class="form-group">
+                  <label>Correo electrónico</label>
+                  <input type="email" id="email-cliente" class="form-control" placeholder="tu@email.com" autocomplete="email">
+                  <span class="form-error" id="email-cliente-err"></span>
+                </div>
+
+                <!-- OBSERVACIONES -->
+                <div class="form-group" style="grid-column:1/-1">
+                  <label>📝 Observaciones (opcional)</label>
+                  <textarea id="observaciones" class="form-control" rows="3"
+                    placeholder="Ej: Sin cebolla en la empanada, decorar la torta con 'Feliz Cumpleaños Ana', necesito factura urgente, etc."
+                    maxlength="500"></textarea>
+                  <span style="font-size:.72rem;color:var(--color-text-lt);margin-top:2px">
+                    Cualquier indicación especial para tu pedido (máx. 500 caracteres)
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ENTREGA -->
+            <div class="checkout-card">
+              <h3>🚚 Tipo de entrega</h3>
+              <div style="display:flex;gap:8px;margin-bottom:var(--gap-md)" id="delivery-toggle">
+                <button type="button" class="comprobante-btn active" id="btn-recojo">
+                  <span class="ico">🏪</span>
+                  <span style="font-size:.88rem">Recojo en tienda</span>
+                </button>
+                <button type="button" class="comprobante-btn" id="btn-delivery">
+                  <span class="ico">🚚</span>
+                  <span style="font-size:.88rem">Delivery</span>
+                </button>
+              </div>
+
+              <!-- RECOJO con select de locales -->
+              <div id="recojo-info">
+                <div class="form-group" style="margin-bottom:var(--gap-md)">
+                  <label>📍 Selecciona el local de recojo</label>
+                  <select id="local-select" class="form-control"></select>
+                </div>
+                <div id="local-info" style="background:var(--color-cream);border-radius:var(--radius-sm);padding:var(--gap-md);font-size:.88rem">
+                  <!-- Renderizado por checkout.js -->
+                </div>
+              </div>
+
+              <!-- DELIVERY -->
+              <div id="delivery-info" style="display:none">
+                <div class="form-group">
+                  <label>Dirección de entrega</label>
+                  <input type="text" id="direccion-entrega" class="form-control" placeholder="Ej: Av. América Norte 1234, Urb. California">
+                </div>
+                <div class="form-group" style="margin-top:var(--gap-md)">
+                  <label>Referencia (opcional)</label>
+                  <input type="text" id="direccion-referencia" class="form-control" placeholder="Ej: Frente al parque, casa roja">
+                </div>
+                <div style="background:rgba(212,168,67,.12);border-radius:var(--radius-sm);padding:10px 14px;margin-top:var(--gap-md);font-size:.82rem;color:var(--color-text)">
+                  🛵 Delivery disponible solo en Trujillo ciudad. Tiempo estimado: 30–60 min.
+                </div>
+              </div>
+            </div>
+
+            <!-- CÓDIGO DE DESCUENTO -->
+            <div class="checkout-card">
+              <h3>🏷️ Código de descuento</h3>
+              <div style="display:flex;gap:8px">
+                <input type="text" id="codigo-descuento" class="form-control" placeholder="Ingresa tu código" style="text-transform:uppercase;letter-spacing:.05em">
+                <button type="button" id="apply-descuento" class="btn btn-accent" style="white-space:nowrap">Aplicar</button>
+                <button type="button" id="remove-descuento" class="btn btn-ghost" style="display:none;color:var(--color-danger);padding:8px 10px" title="Quitar descuento">✕</button>
+              </div>
+              <div style="font-size:.75rem;color:var(--color-text-lt);margin-top:6px">
+                🎁 Prueba con: <code style="background:var(--color-cream-dk);padding:1px 5px;border-radius:3px">LAFLOR20</code>,
+                <code style="background:var(--color-cream-dk);padding:1px 5px;border-radius:3px">BOLO10</code>,
+                <code style="background:var(--color-cream-dk);padding:1px 5px;border-radius:3px">TORTA15</code>
+              </div>
+              <div id="descuento-row" class="order-row" style="display:none;margin-top:10px;color:var(--color-success);font-weight:700">
+                <span>🎉 Descuento aplicado</span>
+                <span id="descuento-val">-S/ 0.00</span>
+              </div>
+            </div>
+
+            <!-- PAGO -->
+            <div class="checkout-card">
+              <h3>💳 Método de pago</h3>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <label style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:2px solid var(--color-primary);border-radius:var(--radius-md);cursor:pointer;background:rgba(123,45,45,.04)">
+                  <input type="radio" name="pago" value="culqi" checked style="accent-color:var(--color-primary);width:16px;height:16px">
+                  <span style="font-size:.92rem;font-weight:700">💳 Tarjeta de crédito/débito</span>
+                  <span style="margin-left:auto;font-size:.72rem;color:var(--color-text-lt)">Visa · MC · Amex</span>
+                </label>
+                <label style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--color-cream-dk);border-radius:var(--radius-md);cursor:pointer">
+                  <input type="radio" name="pago" value="yape" style="accent-color:var(--color-primary);width:16px;height:16px">
+                  <span style="font-size:.92rem;font-weight:700">📱 Yape / Plin</span>
+                  <span style="margin-left:auto;font-size:.72rem;color:var(--color-text-lt)">Transferencia inmediata</span>
+                </label>
+                <label style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--color-cream-dk);border-radius:var(--radius-md);cursor:pointer">
+                  <input type="radio" name="pago" value="efectivo" style="accent-color:var(--color-primary);width:16px;height:16px">
+                  <span style="font-size:.92rem;font-weight:700">💵 Efectivo</span>
+                  <span style="margin-left:auto;font-size:.72rem;color:var(--color-text-lt)">Solo recojo en tienda</span>
+                </label>
+              </div>
+              <div style="margin-top:var(--gap-md);padding:12px;background:rgba(212,168,67,.10);border-radius:var(--radius-sm);font-size:.80rem;color:var(--color-text-lt)">
+                🔒 Pago seguro. Tus datos están protegidos con cifrado SSL. <br>
+                <em>Integración con pasarela de pago disponible en Fase 4.</em>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ── RESUMEN ─────────────────────────────────── -->
+          <div>
+            <div class="checkout-card" style="position:sticky;top:calc(var(--nav-h) + 16px)">
+              <h3>📋 Resumen del pedido</h3>
+              <div id="order-items" style="display:flex;flex-direction:column;gap:6px;margin-bottom:var(--gap-md)"></div>
+              <div class="order-summary">
+                <div class="order-row"><span id="order-count">0 artículos</span><span></span></div>
+                <div class="order-row"><span>Subtotal</span><span id="order-subtotal">S/ 0.00</span></div>
+                <div class="order-row" id="descuento-summary" style="display:none;color:var(--color-success);font-weight:700"><span>🎉 Descuento</span><span id="descuento-summary-val"></span></div>
+                <div class="order-row"><span>Delivery</span><span id="delivery-cost" style="color:var(--color-success)">Gratis</span></div>
+                <div class="order-row total"><span>Total a pagar</span><span id="order-total">S/ 0.00</span></div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top:var(--gap-md)">
+                ✅ Confirmar pedido
+              </button>
+              <div style="text-align:center;margin-top:10px;font-size:.78rem;color:var(--color-text-lt)">
+                🔒 Pago 100% seguro · SSL cifrado
+              </div>
+              <a href="catalogo.html" style="display:block;text-align:center;margin-top:8px;font-size:.82rem;color:var(--color-primary);font-weight:700">
+                ← Seguir comprando
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </form>
+
+    </div>
+  </section>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__bottom" style="border-top:none;padding-top:var(--gap-lg)">
+      <span class="footer__copy">© 2025 Panadería Pastelería Cafetería La Flor · Trujillo, La Libertad</span>
+    </div>
+  </div>
+</footer>
+
+<div class="cart-sidebar__backdrop" id="cart-backdrop"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-sidebar__head">
+    <h3>🛒 Tu Carrito</h3>
+    <button id="cart-close-btn" style="font-size:1.3rem;color:var(--color-text-lt);width:32px;height:32px;border-radius:50%;background:var(--color-cream-dk);display:flex;align-items:center;justify-content:center">✕</button>
+  </div>
+  <div class="cart-sidebar__body" id="cart-sidebar-body"></div>
+  <div class="cart-sidebar__foot">
+    <div class="cart-total"><span>Total</span><strong id="cart-sidebar-total">S/ 0.00</strong></div>
+    <a href="checkout.html" class="btn btn-primary btn-full">Ir al checkout →</a>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="js/config.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pedidos.js"></script>
+<script src="js/carrito.js"></script>
+<script src="js/checkout.js"></script>
+<script src="js/floating-bubble.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    UI.initNavbar();
+    Carrito.init();
+    Checkout.init();
+    Burbuja.init();
+    document.getElementById("order-subtotal").textContent = `S/ ${Carrito.getSubtotal().toFixed(2)}`;
+  });
+</script>
+</body>
+</html>

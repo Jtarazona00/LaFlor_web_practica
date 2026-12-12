@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conoce nuestros 5 locales en Trujillo, La Libertad. Panadería Pastelería Cafetería La Flor.">
+  <title>Nuestros Locales — La Flor Panadería</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo">
+      <div class="navbar__logo-icon">🌹</div>
+      <div class="navbar__logo-text">
+        <strong>LA FLOR</strong>
+        <span>Panadería · Pastelería · Cafetería</span>
+      </div>
+    </a>
+    <nav class="navbar__nav">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="locales.html" class="active">Locales</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+    <div class="navbar__actions">
+      <a href="catalogo.html" id="cart-toggle-btn" class="cart-btn">
+        🛒 <span class="cart-count hidden">0</span>
+      </a>
+      <button class="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">🏠 Inicio</a>
+  <a href="catalogo.html">🛍️ Catálogo</a>
+  <a href="locales.html">📍 Locales</a>
+  <a href="nosotros.html">💛 Nosotros</a>
+  <a href="index.html#contacto">📞 Contacto</a>
+</div>
+
+<div class="page-content">
+
+  <div class="page-hero">
+    <h1>📍 Nuestros Locales</h1>
+    <p>Visítanos en cualquiera de nuestros 5 locales en Trujillo</p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:var(--gap-lg)">
+        <p style="color:var(--color-text-lt);max-width:580px;margin:0 auto">
+          Te esperamos con pan fresco, pastelería artesanal y un ambiente acogedor para que disfrutes de tu visita. ☕🌹
+        </p>
+      </div>
+
+      <!-- ── CARD ORIGINAL: Mapa | Info+Lista ───────────────── -->
+      <div class="local-card">
+
+        <!-- IZQUIERDA: Mapa -->
+        <div class="local-card__map" id="local-card-map">
+          <!-- iframe inyectado por JS -->
+        </div>
+
+        <!-- DERECHA: Info arriba + Lista de locales abajo -->
+        <div class="local-card__info" id="local-card-info">
+          <!-- Renderizado por JS -->
+        </div>
+
+      </div>
+
+      <!-- Banner próximamente -->
+      <div style="background:linear-gradient(135deg, var(--color-primary), var(--color-primary-dk));color:#fff;border-radius:var(--radius-lg);padding:var(--gap-lg);text-align:center;margin-top:var(--gap-lg)">
+        <div style="font-size:2.5rem;margin-bottom:8px">🚀</div>
+        <h3 style="font-family:var(--font-display);font-size:1.4rem;font-weight:900;margin-bottom:8px">Pronto en más distritos</h3>
+        <p style="opacity:.9;max-width:480px;margin:0 auto var(--gap-md);font-size:.92rem">
+          Estamos creciendo. Pronto abriremos nuevos locales en distintas zonas de Trujillo para estar más cerca de ti.
+        </p>
+        <a href="https://wa.me/51999999999" target="_blank" class="btn btn-accent">
+          💬 Escríbenos para sugerencias
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__bottom" style="border-top:none;padding-top:var(--gap-lg)">
+      <span class="footer__copy">© 2025 Panadería Pastelería Cafetería La Flor · Trujillo, La Libertad</span>
+      <div class="footer__socials">
+        <a href="#" title="Facebook">f</a>
+        <a href="#" title="Instagram">in</a>
+        <a href="https://wa.me/51999999999" title="WhatsApp">w</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+
+<script src="js/config.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pedidos.js"></script>
+<script src="js/carrito.js"></script>
+<script src="js/floating-bubble.js"></script>
+<script>
+  const Locales = (() => {
+    let _activeId = null;
+    const locales = APP_CONFIG.LOCALES || [];
+
+    function init() {
+      // Renderiza la card una sola vez (estructura), luego solo se actualizan partes
+      _renderCardStructure();
+      const principal = locales.find(l => l.principal) || locales[0];
+      if (principal) seleccionar(principal.id);
+    }
+
+    function _renderCardStructure() {
+      // Estructura interna de info: top (datos activo) + lista
+      const info = document.getElementById("local-card-info");
+      info.innerHTML = `
+        <div class="local-card__top" id="local-card-top"></div>
+
+        <div class="local-card__list-wrap">
+          <div class="local-card__list-head">
+            <span>📍 Todos nuestros locales</span>
+            <span class="count" id="locales-count">${locales.length}</span>
+          </div>
+          <div class="local-card__list" id="locales-list">
+            ${locales.map(l => `
+              <div class="local-item" data-id="${l.id}">
+                <div class="local-item__pin">📍</div>
+                <div class="local-item__txt">
+                  <div class="local-item__name">${l.nombre}</div>
+                  <div class="local-item__dir">${l.direccion}</div>
+                </div>
+                ${l.principal ? `<span class="local-item__badge-mini">⭐</span>` : ""}
+              </div>`).join("")}
+          </div>
+        </div>`;
+
+      // Listeners de los items
+      info.querySelectorAll(".local-item").forEach(el => {
+        el.addEventListener("click", () => seleccionar(parseInt(el.dataset.id)));
+      });
+    }
+
+    function seleccionar(id) {
+      const local = locales.find(l => l.id === id);
+      if (!local) return;
+      _activeId = id;
+
+      // Marcar activo en la lista
+      document.querySelectorAll(".local-item").forEach(el => {
+        el.classList.toggle("active", parseInt(el.dataset.id) === id);
+      });
+
+      // Auto-scroll del item activo dentro de la lista
+      document.querySelector(`.local-item[data-id="${id}"]`)
+        ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      const map  = document.getElementById("local-card-map");
+      const info = document.getElementById("local-card-info");
+      const top  = document.getElementById("local-card-top");
+
+      // Transición suave
+      map.classList.add("switching");
+      info.classList.add("switching");
+
+      setTimeout(() => {
+        // Actualizar mapa
+        map.innerHTML = `
+          <iframe
+            src="${local.embedSrc}"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Mapa ${local.nombre}">
+          </iframe>`;
+
+        // Actualizar solo la sección superior (datos del local activo)
+        top.innerHTML = `
+          ${local.principal ? `<span class="local-card__badge">⭐ Local principal</span>` : ""}
+          <h2 class="local-card__name">${local.nombre}</h2>
+
+          <div class="local-card__row">
+            <span class="ico">📍</span>
+            <div>
+              <strong>Dirección</strong>
+              <span>${local.direccion}</span>
+              ${local.referencia ? `<span style="display:block;font-style:italic;margin-top:2px">${local.referencia}</span>` : ""}
+            </div>
+          </div>
+
+          <div class="local-card__row">
+            <span class="ico">⏰</span>
+            <div>
+              <strong>Horario de atención</strong>
+              <span>${local.horario}</span>
+            </div>
+          </div>
+
+          <div class="local-card__row">
+            <span class="ico">📞</span>
+            <div>
+              <strong>Teléfono</strong>
+              <span><a href="tel:${local.telefono.replace(/\s/g,'')}" style="color:var(--color-primary);font-weight:700">${local.telefono}</a></span>
+            </div>
+          </div>
+
+          <div class="local-card__actions">
+            <a href="${local.mapsLink}" target="_blank" rel="noopener" class="btn btn-primary">
+              🗺️ Ver en Google Maps
+            </a>
+            <a href="https://wa.me/${APP_CONFIG.TIENDA.WHATSAPP}?text=${encodeURIComponent('Hola La Flor, quisiera más información sobre el ' + local.nombre)}"
+               target="_blank" class="btn btn-outline" style="border-color:#25D366;color:#25D366">
+              💬 WhatsApp
+            </a>
+          </div>`;
+
+        map.classList.remove("switching");
+        info.classList.remove("switching");
+      }, 180);
+    }
+
+    return { init, seleccionar };
+  })();
+
+  document.addEventListener("DOMContentLoaded", () => {
+    UI.initNavbar();
+    Carrito.init();
+    Burbuja.init();
+    Locales.init();
+  });
+</script>
+</body>
+</html>

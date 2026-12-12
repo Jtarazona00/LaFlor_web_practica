@@ -1,0 +1,1161 @@
+/**
+ * ============================================================
+ *  LA FLOR — LAYOUT.CSS
+ *
+ *  Archivo de layouts de página: estructura general, navegación,
+ *  secciones grandes y estilos específicos de cada página.
+ *
+ *  A diferencia de components.css (widgets reutilizables),
+ *  aquí van las "secciones grandes" que dan forma a las páginas.
+ *
+ *  📚 ÍNDICE — agrupado por función
+ *
+ *  ─── 🌐 ESTRUCTURA GLOBAL ───
+ *  1.  NAVBAR              → barra superior fija (todas las páginas)
+ *  2.  MOBILE MENU         → menú hamburguesa para móvil
+ *  3.  PAGE WRAPPER        → corrige espacio del navbar fijo
+ *  4.  CONTAINER           → ancho máximo y centrado de contenido
+ *  5.  FOOTER              → pie de página (todas las páginas)
+ *
+ *  ─── 🏠 PÁGINA: INDEX (Home) ───
+ *  6.  HERO SLIDER         → carrusel principal con 4 slides
+ *  7.  INFO BANNER         → banda superior con datos rápidos
+ *  8.  CATEGORY SECTION    → tiras de categorías clickeables
+ *  9.  SECCIONES GENÉRICAS → .section, headers reutilizables
+ *
+ *  ─── 🛍️ PÁGINA: CATÁLOGO ───
+ *  10. CATALOG LAYOUT      → sidebar de filtros + grid productos
+ *  11. PRODUCT GRID        → grilla responsive de productos
+ *  12. SEARCH BAR          → input de búsqueda con icono
+ *
+ *  ─── 📍 PÁGINA: LOCALES ───
+ *  13. LOCAL CARD          → tarjeta con mapa, info y lista de locales
+ *
+ *  ─── 💛 PÁGINA: NOSOTROS ───
+ *  14. MISIÓN/VISIÓN       → tarjetas .mv-card
+ *  15. VALORES             → grid de .valor-item
+ *  16. TIMELINE            → línea de tiempo histórico
+ *
+ *  ─── 🧾 PÁGINA: CHECKOUT ───
+ *  17. CHECKOUT GRID       → 2 columnas: formulario + resumen
+ *  18. PAGE HERO           → banner superior de páginas interiores
+ *
+ *  ─── ✅ PÁGINA: CONFIRMACIÓN ───
+ *  19. CONFIRM PAGE        → pantalla post-compra
+ *
+ *  ─── 🛒 OVERLAYS ───
+ *  20. CART SIDEBAR        → carrito lateral deslizable
+ *
+ *  ─── 📱 RESPONSIVE ───
+ *  21. MEDIA QUERIES       → ajustes para tablet/móvil
+ *
+ *  ⚠️  Depende de variables.css y components.css.
+ *      Debe cargarse al final (después de los otros 2).
+ * ============================================================
+ */
+
+
+/* ============================================================
+   1. NAVBAR — Barra superior fija
+   ============================================================
+   Visible en todas las páginas. Cambia de aspecto al hacer
+   scroll (.scrolled). Sus links activos se controlan con
+   UI.initNavbar() en js/ui.js.
+   ============================================================ */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--nav-h);
+  background: rgba(250,243,232,0.92); backdrop-filter: blur(12px);
+  border-bottom: 1.5px solid var(--color-cream-dk);
+  display: flex; align-items: center;
+  transition: box-shadow var(--tr-normal), background var(--tr-normal);
+}
+.navbar.scrolled {
+  box-shadow: var(--shadow-md);
+  background: rgba(250,243,232,0.98);
+}
+.navbar__inner {
+  width: 100%; max-width: 1200px; margin: 0 auto;
+  padding: 0 var(--gap-lg);
+  display: flex; align-items: center; gap: var(--gap-lg);
+}
+
+/* ── Logo de la marca (🌹 LA FLOR) ────────────────────────── */
+.navbar__logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+}
+.navbar__logo-icon {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--color-primary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+}
+.navbar__logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+.navbar__logo-text strong {
+  font-family: var(--font-display); font-size: 1rem; font-weight: 900;
+  color: var(--color-primary); letter-spacing: 0.01em;
+}
+.navbar__logo-text span {
+  font-size: 0.68rem; color: var(--color-text-lt); font-weight: 600;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+
+/* ── Menú de navegación (desktop) ─────────────────────────── */
+.navbar__nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.navbar__nav a {
+  padding: 8px 14px; border-radius: var(--radius-pill);
+  font-size: 0.88rem; font-weight: 600; color: var(--color-text);
+  transition: background var(--tr-fast), color var(--tr-fast);
+}
+.navbar__nav a:hover,
+.navbar__nav a.active { background: var(--color-primary); color: var(--color-white); }
+
+/* ── Acciones derechas (carrito + hamburguesa) ───────────── */
+.navbar__actions {
+  display: flex; align-items: center; gap: var(--gap-sm);
+  margin-left: var(--gap-md);
+}
+
+/* ── Botón del carrito con contador ───────────────────────── */
+.cart-btn {
+  position: relative; width: 42px; height: 42px; border-radius: 50%;
+  background: var(--color-primary); color: var(--color-white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--tr-fast), box-shadow var(--tr-fast);
+}
+.cart-btn:hover { transform: scale(1.08); box-shadow: var(--shadow-md); }
+.cart-count {
+  position: absolute; top: -4px; right: -4px;
+  min-width: 18px; height: 18px; padding: 0 4px;
+  background: var(--color-accent); color: var(--color-dark);
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--color-cream);
+}
+.cart-count.hidden { display: none; }
+
+/* ── Hamburguesa (solo visible en móvil) ──────────────────── */
+.hamburger {
+  display: none; flex-direction: column; gap: 4px;
+  width: 36px; height: 36px;
+  align-items: center; justify-content: center;
+  border-radius: var(--radius-sm);
+  transition: background var(--tr-fast);
+}
+.hamburger:hover { background: var(--color-cream-dk); }
+.hamburger span {
+  display: block; width: 20px; height: 2.5px;
+  background: var(--color-primary); border-radius: 2px;
+  transition: transform var(--tr-normal), opacity var(--tr-normal);
+}
+/* Animación a "X" cuando está abierto */
+.hamburger.open span:nth-child(1) { transform: rotate(45deg)  translate(4.5px,  4.5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4.5px, -4.5px); }
+
+
+/* ============================================================
+   2. MOBILE MENU — Menú desplegable de móvil
+   ============================================================ */
+.mobile-menu {
+  display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
+  background: var(--color-white);
+  border-bottom: 1.5px solid var(--color-cream-dk);
+  padding: var(--gap-md) var(--gap-lg);
+  z-index: 999;
+  flex-direction: column; gap: var(--gap-sm);
+  box-shadow: var(--shadow-md);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  padding: 10px 14px; border-radius: var(--radius-sm);
+  font-weight: 600; color: var(--color-text);
+  transition: background var(--tr-fast);
+}
+.mobile-menu a:hover { background: var(--color-cream); color: var(--color-primary); }
+
+
+/* ============================================================
+   3. PAGE WRAPPER — Espaciador para el navbar fijo
+   ============================================================
+   Como el navbar es position:fixed, las páginas necesitan
+   un padding-top para no quedar tapadas por él.
+   ============================================================ */
+.page-content {
+  padding-top: var(--nav-h);
+  min-height: 100vh;
+}
+
+
+/* ============================================================
+   4. CONTAINER — Ancho máximo y centrado del contenido
+   ============================================================
+   Variantes: .container (1200px) | -sm (760px) | -lg (1400px)
+   ============================================================ */
+.container {
+  width: 100%; max-width: 1200px;
+  margin: 0 auto; padding: 0 var(--gap-lg);
+}
+.container-sm { max-width:  760px; }
+.container-lg { max-width: 1400px; }
+
+
+/* ============================================================
+   5. FOOTER — Pie de página (todas las páginas)
+   ============================================================ */
+.footer {
+  background: var(--color-dark);
+  color: rgba(255,255,255,0.8);
+  padding: var(--gap-xl) 0 0;
+}
+.footer__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: var(--gap-xl);
+  padding-bottom: var(--gap-xl);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.footer__brand-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem; font-weight: 900;
+  color: var(--color-white); margin-bottom: 4px;
+}
+.footer__slogan {
+  font-size: 0.82rem; color: var(--color-accent);
+  font-style: italic; margin-bottom: var(--gap-md);
+}
+.footer__desc {
+  font-size: 0.82rem; line-height: 1.6; opacity: 0.7;
+}
+.footer h4 {
+  font-size: 0.80rem; font-weight: 800;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--gap-md);
+}
+.footer ul { display: flex; flex-direction: column; gap: 8px; }
+.footer ul li a {
+  font-size: 0.85rem; opacity: 0.72;
+  transition: opacity var(--tr-fast);
+}
+.footer ul li a:hover { opacity: 1; color: var(--color-accent); }
+.footer__contact { display: flex; flex-direction: column; gap: 10px; }
+.footer__contact-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 0.82rem; opacity: 0.78;
+}
+.footer__contact-item .ico {
+  font-size: 1rem; color: var(--color-accent);
+  flex-shrink: 0; margin-top: 1px;
+}
+.footer__bottom {
+  padding: var(--gap-md) 0;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: var(--gap-sm);
+}
+.footer__copy { font-size: 0.78rem; opacity: 0.5; }
+.footer__socials { display: flex; gap: var(--gap-sm); }
+.footer__socials a {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.88rem; color: rgba(255,255,255,0.6);
+  transition: background var(--tr-fast), color var(--tr-fast);
+}
+.footer__socials a:hover { background: var(--color-accent); color: var(--color-dark); }
+
+
+/* ============================================================
+   6. HERO SLIDER — Carrusel de la página principal (index)
+   ============================================================
+   4 slides con auto-avance de 30s, controlado por
+   js/hero-slider.js. Cada slide tiene su propia imagen de fondo
+   y CTAs.
+
+   Estructura:
+     .hero-slider
+       ├── .hs-track          (contenedor de los slides)
+       │     └── .hs-slide    (cada slide individual)
+       ├── .hs-arrow--prev    (flecha anterior)
+       ├── .hs-arrow--next    (flecha siguiente)
+       ├── .hs-dots           (puntos indicadores)
+       └── .hs-progress       (barra de progreso del autoplay)
+   ============================================================ */
+.hero-slider {
+  position: relative; overflow: hidden;
+  min-height: 88vh;
+  outline: none;
+}
+.hs-track {
+  position: relative; width: 100%; height: 100%;
+  min-height: 88vh;
+}
+.hs-slide {
+  position: absolute; inset: 0;
+  display: flex; align-items: center;
+  background-size: cover; background-position: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 1.1s ease, transform 1.1s ease;
+  transform: scale(1.04);
+}
+.hs-slide.active {
+  opacity: 1; pointer-events: all;
+  transform: scale(1);
+}
+/* Patrón sutil sobre la imagen para añadir textura */
+.hs-slide::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.hs-slide__inner {
+  position: relative; z-index: 1;
+  width: 100%; padding: var(--gap-xl) 0;
+}
+.hs-slide__content {
+  color: var(--color-white);
+  max-width: 640px;
+  animation: hsFadeUp 0.9s ease 0.3s both;
+}
+.hs-slide:not(.active) .hs-slide__content { animation: none; }
+@keyframes hsFadeUp {
+  from { transform: translateY(28px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* ── Estilos heredados para texto del slide ───────────────── */
+.hero__eyebrow {
+  font-size: 0.80rem; font-weight: 800; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--color-accent-lt);
+  margin-bottom: var(--gap-sm);
+  display: flex; align-items: center; gap: 8px;
+}
+.hero__eyebrow::before {
+  content: ''; display: block;
+  width: 28px; height: 2px; background: var(--color-accent);
+}
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 900; line-height: 1.12;
+  margin-bottom: var(--gap-md);
+  text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.hero__title em { color: var(--color-accent-lt); font-style: italic; }
+.hero__subtitle {
+  font-size: 1.05rem; opacity: 0.88;
+  margin-bottom: var(--gap-lg);
+  max-width: 480px; line-height: 1.7;
+}
+.hero__actions { display: flex; gap: var(--gap-md); flex-wrap: wrap; }
+
+/* ── Flechas del slider ──────────────────────────────────── */
+.hs-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 52px; height: 52px; border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(6px);
+  border: 2px solid rgba(255,255,255,0.3);
+  color: #fff; font-size: 1.8rem; font-weight: 300;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; z-index: 10;
+  transition: background .25s, transform .25s, border-color .25s;
+}
+.hs-arrow:hover {
+  background: rgba(255,255,255,0.3);
+  border-color: rgba(255,255,255,0.6);
+  transform: translateY(-50%) scale(1.08);
+}
+.hs-arrow--prev { left:  24px; }
+.hs-arrow--next { right: 24px; }
+
+/* ── Dots indicadores ────────────────────────────────────── */
+.hs-dots {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 12px; z-index: 10;
+}
+.hs-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: rgba(255,255,255,0.35);
+  border: none; cursor: pointer;
+  transition: background .25s, transform .25s, width .25s;
+}
+.hs-dot:hover  { background: rgba(255,255,255,0.6); transform: scale(1.2); }
+.hs-dot.active { background: var(--color-accent); width: 36px; border-radius: 8px; }
+
+/* ── Barra de progreso del autoplay ──────────────────────── */
+.hs-progress {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: rgba(255,255,255,0.15);
+  z-index: 10;
+}
+.hs-progress__bar {
+  height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-lt));
+  box-shadow: 0 0 8px rgba(212,168,67,0.6);
+}
+
+/* ── Botón outline-light (sobre fondos oscuros del slider) ─ */
+.btn-outline.outline-light {
+  color: #fff;
+  border-color: rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(4px);
+}
+.btn-outline.outline-light:hover {
+  background: #fff;
+  color: var(--color-primary);
+  border-color: #fff;
+}
+
+
+/* ============================================================
+   7. INFO BANNER — Banda superior con datos rápidos
+   ============================================================
+   Muestra delivery, horario, teléfono debajo del navbar (index).
+   ============================================================ */
+.info-banner {
+  background: var(--color-primary); color: var(--color-white);
+  padding: var(--gap-md) var(--gap-lg);
+  display: flex; align-items: center; justify-content: center;
+  gap: var(--gap-lg); flex-wrap: wrap; text-align: center;
+}
+.info-banner-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.88rem; font-weight: 600;
+}
+.info-banner-item .icon { font-size: 1.2rem; }
+
+
+/* ============================================================
+   8. CATEGORY SECTION — Tira de categorías clickeables
+   ============================================================
+   Usada en index (home) y catálogo. Cada chip lleva a una
+   familia/grupo de productos del catálogo.
+   ============================================================ */
+.category-section {
+  background: var(--color-white);
+  padding: var(--gap-lg) 0;
+  border-bottom: 1.5px solid var(--color-cream-dk);
+}
+.category-strip {
+  display: flex; gap: var(--gap-sm);
+  flex-wrap: wrap; align-items: center;
+}
+.category-card {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 18px 24px;
+  border-radius: var(--radius-md);
+  background: var(--color-cream);
+  cursor: pointer;
+  transition: background var(--tr-fast), transform var(--tr-fast);
+  border: 2px solid transparent;
+  min-width: 100px; text-align: center;
+}
+.category-card:hover,
+.category-card.active {
+  background: var(--color-primary);
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+}
+.category-card:hover .cat-icon,
+.category-card.active .cat-icon { filter: brightness(10); }
+.category-card:hover .cat-name,
+.category-card.active .cat-name { color: var(--color-white); }
+.cat-icon { font-size: 1.8rem; }
+.cat-name {
+  font-size: 0.75rem; font-weight: 700;
+  color: var(--color-text);
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+
+
+/* ============================================================
+   9. SECCIONES GENÉRICAS — .section y headers
+   ============================================================
+   Sección estándar usada en todas las páginas.
+   .section-header genera el patrón eyebrow + título + subtítulo.
+   ============================================================ */
+.section    { padding: var(--gap-xl) 0; }
+.section-sm { padding: var(--gap-lg) 0; }
+
+.section-header {
+  text-align: center;
+  margin-bottom: var(--gap-lg);
+}
+.section-header .eyebrow {
+  font-size: 0.75rem; font-weight: 800; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--color-primary);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-bottom: 8px;
+}
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 900; color: var(--color-dark);
+  line-height: 1.2;
+}
+.section-header p {
+  font-size: 0.95rem; color: var(--color-text-lt);
+  margin-top: 8px;
+  max-width: 520px; margin-inline: auto;
+}
+
+
+/* ============================================================
+   10. CATALOG LAYOUT — Página de catálogo
+   ============================================================
+   Layout de 2 columnas: sidebar de filtros + grid de productos.
+   ============================================================ */
+.catalog-layout {
+  display: grid; grid-template-columns: 260px 1fr;
+  gap: var(--gap-lg); align-items: start;
+}
+.filter-sidebar {
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  padding: var(--gap-lg);
+  box-shadow: var(--shadow-sm);
+  position: sticky; top: calc(var(--nav-h) + var(--gap-md));
+}
+.filter-sidebar h4 {
+  font-family: var(--font-display);
+  font-size: 1rem; font-weight: 900;
+  color: var(--color-dark); margin-bottom: var(--gap-md);
+}
+.filter-group { margin-bottom: var(--gap-md); }
+.filter-group label {
+  font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--color-text-lt);
+  display: block; margin-bottom: 8px;
+}
+.filter-check {
+  display: flex; align-items: center; gap: 8px;
+  padding: 4px 0; cursor: pointer;
+}
+.filter-check input {
+  accent-color: var(--color-primary);
+  width: 15px; height: 15px;
+}
+.filter-check span {
+  font-size: 0.85rem; color: var(--color-text);
+}
+
+
+/* ============================================================
+   11. PRODUCT GRID — Grilla de productos
+   ============================================================
+   Auto-fill responsive: el navegador acomoda las cards según
+   el ancho disponible.
+   ============================================================ */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--gap-lg);
+}
+.products-grid.dense {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--gap-md);
+}
+
+
+/* ============================================================
+   12. SEARCH BAR — Barra de búsqueda con icono
+   ============================================================ */
+.search-bar { position: relative; width: 100%; }
+.search-bar input {
+  width: 100%;
+  padding: 12px 44px 12px 16px;
+  border: 2px solid var(--color-cream-dk);
+  border-radius: var(--radius-pill);
+  font-size: 0.92rem; background: var(--color-white);
+  transition: border-color var(--tr-fast), box-shadow var(--tr-fast);
+}
+.search-bar input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(123,45,45,0.10);
+}
+.search-bar__icon {
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  color: var(--color-text-lt); font-size: 1rem;
+  pointer-events: none;
+}
+
+
+/* ============================================================
+   13. LOCAL CARD — Página de Locales
+   ============================================================
+   Tarjeta horizontal con 2 columnas:
+     • IZQ: mapa de Google embebido
+     • DER: info del local activo + lista scrollable de los 5
+
+   Al hacer clic en un local de la lista, el mapa y la info
+   superior se actualizan (gestionado por locales.html script).
+
+   Estructura:
+     .local-card
+       ├── .local-card__map           (mapa de Google)
+       └── .local-card__info
+             ├── .local-card__top     (info del local activo)
+             │     ├── .local-card__badge   (⭐ principal)
+             │     ├── .local-card__name    (nombre)
+             │     ├── .local-card__row     (📍 dirección)
+             │     ├── .local-card__row     (⏰ horario)
+             │     ├── .local-card__row     (📞 teléfono)
+             │     └── .local-card__actions (botones Maps/WApp)
+             └── .local-card__list-wrap     (rectángulo lista)
+                   ├── .local-card__list-head
+                   └── .local-card__list
+                         └── .local-item (×5)
+   ============================================================ */
+.local-card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  display: grid; grid-template-columns: 1fr 1fr;
+  margin-bottom: var(--gap-lg);
+  transition: transform .3s, box-shadow .3s;
+}
+.local-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ── IZQUIERDA: Mapa ─────────────────────────────────────── */
+.local-card__map {
+  min-height: 420px;
+  position: relative;
+  transition: opacity .25s;
+}
+.local-card__map.switching { opacity: .55; } /* mientras cambia */
+.local-card__map iframe {
+  width: 100%; height: 100%;
+  border: 0; display: block;
+}
+
+/* ── DERECHA: contenedor de info + lista ─────────────────── */
+.local-card__info {
+  padding: var(--gap-lg);
+  display: grid; grid-template-rows: auto 1fr;
+  gap: var(--gap-md);
+  transition: opacity .25s;
+}
+.local-card__info.switching { opacity: .55; }
+
+/* ── DERECHA-arriba: datos del local activo ──────────────── */
+.local-card__top {
+  display: flex; flex-direction: column; gap: var(--gap-md);
+}
+.local-card__badge {
+  display: inline-block;
+  background: var(--color-accent); color: var(--color-dark);
+  font-size: .7rem; font-weight: 800; letter-spacing: .08em;
+  padding: 3px 10px; border-radius: var(--radius-pill);
+  text-transform: uppercase;
+  width: max-content;
+}
+.local-card__name {
+  font-family: var(--font-display);
+  font-size: 1.5rem; font-weight: 900;
+  color: var(--color-dark); line-height: 1.2;
+}
+.local-card__row {
+  display: flex; align-items: flex-start; gap: 12px;
+  font-size: .92rem;
+}
+.local-card__row .ico {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--color-cream);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.05rem;
+}
+.local-card__row strong { display: block; color: var(--color-dark); margin-bottom: 2px; }
+.local-card__row span   { color: var(--color-text-lt); font-size: .85rem; }
+.local-card__actions {
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+
+/* ── DERECHA-abajo: lista scrollable de locales ──────────── */
+.local-card__list-wrap {
+  border-top: 1.5px solid var(--color-cream-dk);
+  padding-top: var(--gap-md);
+  display: flex; flex-direction: column;
+  min-height: 0;   /* importante para que overflow funcione  */
+}
+.local-card__list-head {
+  font-size: .72rem; font-weight: 800; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--color-text-lt);
+  display: flex; align-items: center; gap: 6px;
+  margin-bottom: 8px;
+}
+.local-card__list-head .count {
+  background: var(--color-primary); color: #fff;
+  border-radius: var(--radius-pill); padding: 1px 8px;
+  font-size: .68rem; font-weight: 700;
+  margin-left: auto;
+}
+.local-card__list {
+  overflow-y: auto;
+  max-height: 200px;
+  display: flex; flex-direction: column; gap: 6px;
+  padding-right: 4px;
+  scrollbar-width: thin;
+}
+.local-card__list::-webkit-scrollbar       { width: 6px; }
+.local-card__list::-webkit-scrollbar-track { background: var(--color-cream); border-radius: 3px; }
+.local-card__list::-webkit-scrollbar-thumb { background: var(--color-primary); border-radius: 3px; }
+
+/* ── Cada ítem de la lista ───────────────────────────────── */
+.local-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  border: 2px solid transparent;
+  background: var(--color-cream);
+  transition: background .2s, border-color .2s, transform .15s;
+}
+.local-item:hover {
+  background: var(--color-cream-dk);
+  transform: translateX(2px);
+}
+.local-item.active {
+  background: rgba(123,45,45,0.08);
+  border-color: var(--color-primary);
+}
+.local-item__pin {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--color-white);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .85rem;
+  transition: background .2s, color .2s;
+}
+.local-item.active .local-item__pin {
+  background: var(--color-primary); color: #fff;
+}
+.local-item__txt { flex: 1; min-width: 0; }
+.local-item__name {
+  font-size: .82rem; font-weight: 800; color: var(--color-dark);
+  line-height: 1.2;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.local-item__dir {
+  font-size: .70rem; color: var(--color-text-lt);
+  line-height: 1.3;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.local-item__badge-mini {
+  font-size: .60rem; font-weight: 800; letter-spacing: .06em;
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+
+/* ============================================================
+   14. MISIÓN / VISIÓN — Tarjetas (página Nosotros)
+   ============================================================ */
+.mv-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: var(--gap-lg);
+}
+.mv-card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--gap-lg);
+  box-shadow: var(--shadow-md);
+  position: relative; overflow: hidden;
+  transition: transform .3s, box-shadow .3s;
+}
+.mv-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+/* Línea decorativa arriba (vino + dorado) */
+.mv-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+}
+.mv-card__icon {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-lt));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; color: #fff;
+  margin-bottom: var(--gap-md);
+  box-shadow: 0 6px 18px rgba(123,45,45,.3);
+}
+.mv-card__icon.vision {
+  background: linear-gradient(135deg, var(--color-accent), #B8862A);
+}
+.mv-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem; font-weight: 900;
+  color: var(--color-dark); margin-bottom: 8px;
+}
+.mv-card p {
+  font-size: .92rem; color: var(--color-text-lt); line-height: 1.6;
+}
+
+
+/* ============================================================
+   15. VALORES — Grid de valores (página Nosotros)
+   ============================================================ */
+.valores-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--gap-md);
+}
+.valor-item {
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  padding: var(--gap-md);
+  text-align: center;
+  border: 2px solid var(--color-cream-dk);
+  transition: border-color .25s, transform .25s;
+}
+.valor-item:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-3px);
+}
+.valor-item__icon {
+  width: 50px; height: 50px; border-radius: 50%;
+  background: var(--color-cream);
+  margin: 0 auto var(--gap-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+}
+.valor-item h4 {
+  font-family: var(--font-display);
+  font-size: 1rem; font-weight: 800;
+  color: var(--color-dark); margin-bottom: 4px;
+}
+.valor-item p {
+  font-size: .82rem; color: var(--color-text-lt); line-height: 1.5;
+}
+
+
+/* ============================================================
+   16. TIMELINE — Línea de tiempo (página Nosotros)
+   ============================================================
+   Línea vertical con hitos del negocio (2003, 2010, etc.)
+   ============================================================ */
+.timeline {
+  position: relative;
+  padding-left: 40px;
+}
+/* Línea vertical decorativa */
+.timeline::before {
+  content: ''; position: absolute; left: 14px; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(var(--color-accent), var(--color-primary));
+}
+.timeline-item {
+  position: relative;
+  padding-bottom: var(--gap-lg);
+}
+/* Punto en la línea */
+.timeline-item::before {
+  content: ''; position: absolute; left: -32px; top: 4px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 4px var(--color-white), 0 0 0 5px var(--color-accent);
+}
+.timeline-item__year {
+  font-family: var(--font-display);
+  font-size: 1.4rem; font-weight: 900;
+  color: var(--color-primary); line-height: 1;
+}
+.timeline-item__title {
+  font-weight: 800; color: var(--color-dark); margin: 4px 0;
+}
+.timeline-item__desc {
+  font-size: .88rem; color: var(--color-text-lt); line-height: 1.5;
+}
+
+
+/* ============================================================
+   17. CHECKOUT GRID — Página de Checkout
+   ============================================================
+   Layout de 2 columnas: formulario (izq) + resumen sticky (der)
+   ============================================================ */
+.checkout-grid {
+  display: grid; grid-template-columns: 1fr 380px;
+  gap: var(--gap-lg);
+  align-items: start;
+}
+.checkout-card {
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  padding: var(--gap-lg);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--gap-md);
+}
+.checkout-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem; font-weight: 900;
+  color: var(--color-dark);
+  margin-bottom: var(--gap-md);
+  padding-bottom: var(--gap-sm);
+  border-bottom: 1.5px solid var(--color-cream-dk);
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* ── Selector de tipo de comprobante (Boleta/Factura) ────── */
+.comprobante-toggle {
+  display: flex; gap: var(--gap-sm);
+  margin-bottom: var(--gap-md);
+}
+.comprobante-btn {
+  flex: 1; padding: 12px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-cream-dk);
+  font-weight: 700;
+  background: var(--color-cream);
+  transition: all var(--tr-fast);
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  cursor: pointer;
+}
+.comprobante-btn .ico { font-size: 1.4rem; }
+.comprobante-btn:hover,
+.comprobante-btn.active {
+  border-color: var(--color-primary);
+  background: rgba(123,45,45,0.05);
+  color: var(--color-primary);
+}
+
+/* ── Resumen del pedido (lado derecho) ───────────────────── */
+.order-summary {
+  background: var(--color-cream);
+  border-radius: var(--radius-md);
+  padding: var(--gap-md);
+}
+.order-row {
+  display: flex; justify-content: space-between;
+  font-size: .88rem;
+  padding: 4px 0;
+}
+.order-row.total {
+  font-weight: 900; font-size: 1.1rem;
+  border-top: 1.5px solid var(--color-cream-dk);
+  padding-top: 8px; margin-top: 4px;
+  color: var(--color-primary);
+}
+
+
+/* ============================================================
+   18. PAGE HERO — Banner superior de páginas interiores
+   ============================================================
+   Banner pequeño con título grande (catálogo, locales,
+   nosotros, checkout, confirmación).
+   ============================================================ */
+.page-hero {
+  background: linear-gradient(135deg, var(--color-primary-dk) 0%, var(--color-primary) 100%);
+  padding: 60px 0 40px;
+  color: var(--color-white);
+  text-align: center;
+}
+.page-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+.page-hero p {
+  font-size: 1rem;
+  opacity: 0.82;
+}
+
+
+/* ============================================================
+   19. CONFIRM PAGE — Pantalla post-compra
+   ============================================================ */
+.confirm-wrap {
+  min-height: 80vh;
+  display: flex; align-items: center; justify-content: center;
+}
+.confirm-card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--gap-xl);
+  text-align: center;
+  max-width: 560px; width: 100%;
+  box-shadow: var(--shadow-lg);
+}
+.confirm-icon {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-success), #66BB6A);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.2rem; color: #fff;
+  margin: 0 auto var(--gap-md);
+  box-shadow: 0 8px 24px rgba(76,175,80,0.4);
+}
+.confirm-card h2 {
+  font-family: var(--font-display);
+  font-size: 2rem; font-weight: 900;
+  color: var(--color-dark); margin-bottom: 8px;
+}
+.confirm-card p {
+  color: var(--color-text-lt);
+  margin-bottom: var(--gap-md);
+}
+.confirm-order-num {
+  font-size: 2rem; font-weight: 900;
+  color: var(--color-primary);
+  font-family: var(--font-display);
+}
+
+
+/* ============================================================
+   20. CART SIDEBAR — Carrito lateral deslizable
+   ============================================================
+   Aparece desde la derecha al hacer clic en el ícono 🛒.
+   Tiene su propio backdrop que oscurece el fondo.
+   ============================================================ */
+.cart-sidebar {
+  position: fixed; right: 0; top: 0; bottom: 0; z-index: 1100;
+  width: 380px;
+  background: var(--color-white);
+  box-shadow: -8px 0 40px rgba(0,0,0,0.18);
+  display: flex; flex-direction: column;
+  transform: translateX(100%);
+  transition: transform var(--tr-normal);
+}
+.cart-sidebar.open { transform: translateX(0); }
+
+.cart-sidebar__backdrop {
+  position: fixed; inset: 0; z-index: 1099;
+  background: rgba(30,18,9,0.45);
+  backdrop-filter: blur(2px);
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--tr-normal);
+}
+.cart-sidebar__backdrop.open { opacity: 1; pointer-events: all; }
+
+.cart-sidebar__head {
+  padding: 20px var(--gap-lg);
+  border-bottom: 1.5px solid var(--color-cream-dk);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.cart-sidebar__head h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem; font-weight: 900;
+}
+.cart-sidebar__body {
+  flex: 1; overflow-y: auto;
+  padding: var(--gap-md) var(--gap-lg);
+  display: flex; flex-direction: column; gap: var(--gap-md);
+}
+.cart-sidebar__foot {
+  padding: var(--gap-md) var(--gap-lg);
+  border-top: 1.5px solid var(--color-cream-dk);
+}
+
+/* ── Cada ítem dentro del carrito ────────────────────────── */
+.cart-item {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding-bottom: var(--gap-md);
+  border-bottom: 1px solid var(--color-cream-dk);
+}
+.cart-item__img {
+  width: 64px; height: 64px; border-radius: var(--radius-sm);
+  flex-shrink: 0; background: var(--color-cream-dk);
+}
+.cart-item__info { flex: 1; }
+.cart-item__name {
+  font-weight: 700; font-size: .88rem;
+  color: var(--color-dark); margin-bottom: 4px;
+}
+.cart-item__price { font-size: .80rem; color: var(--color-text-lt); }
+.cart-item__total {
+  font-weight: 800; color: var(--color-primary);
+  font-size: .95rem;
+}
+.cart-item__remove {
+  color: var(--color-text-lt);
+  font-size: 1.1rem; padding: 2px 4px;
+  transition: color var(--tr-fast);
+}
+.cart-item__remove:hover { color: var(--color-danger); }
+.cart-item__qty {
+  display: flex; align-items: center; gap: 6px; margin-top: 6px;
+}
+.cart-item__qty button {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--color-cream-dk);
+  font-size: .9rem; font-weight: 800; color: var(--color-primary);
+  display: flex; align-items: center; justify-content: center;
+}
+.cart-item__qty button:hover { background: var(--color-primary); color: #fff; }
+.cart-item__qty span {
+  font-size: .88rem; font-weight: 700;
+  min-width: 20px; text-align: center;
+}
+
+/* ── Total del carrito ───────────────────────────────────── */
+.cart-total {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: var(--gap-md);
+}
+.cart-total span {
+  font-size: .88rem; color: var(--color-text-lt); font-weight: 600;
+}
+.cart-total strong {
+  font-family: var(--font-display);
+  font-size: 1.4rem; color: var(--color-primary);
+}
+
+
+/* ============================================================
+   21. MEDIA QUERIES — Ajustes responsivos
+   ============================================================
+   Breakpoints:
+     • 1024px → tablet (colapsa grids de 2 cols a 1)
+     • 768px  → móvil  (oculta nav desktop, muestra hamburguesa)
+     • 480px  → móvil pequeño (ajusta botones y títulos)
+   ============================================================ */
+
+/* ── Tablet (≤ 1024px) ───────────────────────────────────── */
+@media (max-width: 1024px) {
+  .checkout-grid  { grid-template-columns: 1fr; }
+  .footer__grid   { grid-template-columns: 1fr 1fr; gap: var(--gap-lg); }
+  .catalog-layout { grid-template-columns: 1fr; }
+  .filter-sidebar { position: static; }
+
+  /* Locales: card pasa a 1 columna */
+  .local-card             { grid-template-columns: 1fr; }
+  .local-card__map        { min-height: 300px; }
+  .local-card__list       { max-height: 220px; }
+  .mv-grid                { grid-template-columns: 1fr; }
+}
+
+/* ── Móvil (≤ 768px) ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  :root { --gap-lg: 20px; --gap-xl: 40px; }
+  .container        { padding: 0 var(--gap-md); }
+  .navbar__nav      { display: none; }    /* oculta nav escritorio */
+  .hamburger        { display: flex; }    /* muestra hamburguesa  */
+  .footer__grid     { grid-template-columns: 1fr; gap: var(--gap-lg); }
+  .cart-sidebar     { width: 100%; }
+  .products-grid    { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--gap-md); }
+
+  /* Slider: flechas y dots más pequeños */
+  .hs-arrow         { width: 42px; height: 42px; font-size: 1.5rem; }
+  .hs-arrow--prev   { left: 10px; }
+  .hs-arrow--next   { right: 10px; }
+  .hs-dots          { bottom: 24px; gap: 8px; }
+  .hs-dot           { width: 10px; height: 10px; }
+  .hs-dot.active    { width: 28px; }
+}
+
+/* ── Móvil pequeño (≤ 480px) ─────────────────────────────── */
+@media (max-width: 480px) {
+  .hero__title              { font-size: 1.9rem; }
+  .hero__actions            { flex-direction: column; }
+  .hero__actions .btn       { width: 100%; justify-content: center; }
+}

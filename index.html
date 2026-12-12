@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Panadería Pastelería Cafetería La Flor — El sabor de siempre, hecho con amor. Trujillo, La Libertad.">
+  <title>La Flor — Panadería & Pastelería | Trujillo</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>">
+</head>
+<body>
+
+<!-- ── NAVBAR ─────────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo">
+      <div class="navbar__logo-icon">🌹</div>
+      <div class="navbar__logo-text">
+        <strong>LA FLOR</strong>
+        <span>Panadería · Pastelería · Cafetería</span>
+      </div>
+    </a>
+    <nav class="navbar__nav">
+      <a href="index.html"    class="active">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="locales.html">Locales</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="navbar__actions">
+      <a href="catalogo.html" id="cart-toggle-btn" class="cart-btn" title="Ver carrito">
+        🛒 <span class="cart-count hidden">0</span>
+      </a>
+      <button class="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu">
+  <a href="index.html">🏠 Inicio</a>
+  <a href="catalogo.html">🛍️ Catálogo</a>
+  <a href="locales.html">📍 Locales</a>
+  <a href="nosotros.html">💛 Nosotros</a>
+  <a href="#contacto">📞 Contacto</a>
+</div>
+
+<!-- ── INFO BANNER ───────────────────────────────────────── -->
+<div class="info-banner">
+  <div class="info-banner-item"><span class="icon">🚚</span> Delivery en Trujillo</div>
+  <div class="info-banner-item"><span class="icon">⏰</span> Lun–Dom: 5am – 10pm</div>
+  <div class="info-banner-item"><span class="icon">🎂</span> Tortas a pedido</div>
+  <div class="info-banner-item"><span class="icon">📞</span> 999 999 999</div>
+</div>
+
+<div class="page-content">
+
+  <!-- ── HERO SLIDER ──────────────────────────────────────── -->
+  <section class="hero-slider" id="hero-slider">
+    <!-- El contenido se inyecta vía hero-slider.js -->
+  </section>
+
+  <!-- ── CATEGORÍAS ───────────────────────────────────────── -->
+  <section class="category-section">
+    <div class="container">
+      <div class="category-strip" style="justify-content:center;gap:var(--gap-md)">
+        <a href="catalogo.html?familia=PANIFICADORA" class="category-card">
+          <span class="cat-icon">🥖</span><span class="cat-name">Panadería</span>
+        </a>
+        <a href="catalogo.html?familia=PASTELERIA" class="category-card">
+          <span class="cat-icon">🎂</span><span class="cat-name">Pastelería</span>
+        </a>
+        <a href="catalogo.html?grupo=TORTAS" class="category-card">
+          <span class="cat-icon">🍰</span><span class="cat-name">Tortas</span>
+        </a>
+        <a href="catalogo.html?grupo=BOCADITOS" class="category-card">
+          <span class="cat-icon">🥐</span><span class="cat-name">Bocaditos</span>
+        </a>
+        <a href="catalogo.html?familia=BEBIDAS" class="category-card">
+          <span class="cat-icon">☕</span><span class="cat-name">Cafetería</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MÁS VENDIDOS ─────────────────────────────────────── -->
+  <section class="section" id="mas-vendidos">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">⭐ Lo más pedido</div>
+        <h2>Nuestros Favoritos</h2>
+        <p>Los productos que más eligen nuestros clientes día a día.</p>
+      </div>
+      <div class="products-grid" id="featured-grid">
+        <div class="product-card"><div class="skeleton" style="height:200px"></div><div class="product-card__body"><div class="skeleton" style="height:14px;margin-bottom:8px"></div><div class="skeleton" style="height:20px;margin-bottom:8px"></div><div class="skeleton" style="height:12px"></div></div></div>
+        <div class="product-card"><div class="skeleton" style="height:200px"></div><div class="product-card__body"><div class="skeleton" style="height:14px;margin-bottom:8px"></div><div class="skeleton" style="height:20px;margin-bottom:8px"></div><div class="skeleton" style="height:12px"></div></div></div>
+        <div class="product-card"><div class="skeleton" style="height:200px"></div><div class="product-card__body"><div class="skeleton" style="height:14px;margin-bottom:8px"></div><div class="skeleton" style="height:20px;margin-bottom:8px"></div><div class="skeleton" style="height:12px"></div></div></div>
+        <div class="product-card"><div class="skeleton" style="height:200px"></div><div class="product-card__body"><div class="skeleton" style="height:14px;margin-bottom:8px"></div><div class="skeleton" style="height:20px;margin-bottom:8px"></div><div class="skeleton" style="height:12px"></div></div></div>
+      </div>
+      <div style="text-align:center;margin-top:var(--gap-lg)">
+        <a href="catalogo.html" class="btn btn-outline btn-lg">Ver todo el catálogo →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── NOSOTROS TEASER ─────────────────────────────────── -->
+  <section class="section" id="nosotros" style="background:var(--color-white)">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-xl);align-items:center" class="nosotros-grid">
+        <div style="position:relative;order:2">
+          <div style="border-radius:var(--radius-lg);overflow:hidden;height:400px;background:var(--color-cream-dk)">
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop" alt="Panadería La Flor" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div style="position:absolute;bottom:-20px;left:-20px;background:var(--color-accent);border-radius:var(--radius-md);padding:16px 20px;box-shadow:var(--shadow-lg);font-weight:800;text-align:center">
+            <div style="font-size:2rem;font-family:var(--font-display)">4.9 ⭐</div>
+            <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:.06em">+500 reseñas</div>
+          </div>
+        </div>
+        <div style="order:1">
+          <div class="section-header" style="text-align:left">
+            <div class="eyebrow" style="justify-content:flex-start">💛 Nuestra historia</div>
+            <h2>Horneando<br>tradición familiar</h2>
+            <p>Más de dos décadas elaborando pan artesanal y pastelería en el corazón de Trujillo. Conoce nuestra historia, misión y valores que nos hacen únicos.</p>
+          </div>
+          <div style="display:flex;gap:var(--gap-md);margin-top:var(--gap-md);flex-wrap:wrap">
+            <a href="nosotros.html" class="btn btn-primary btn-lg">💛 Conoce nuestra historia</a>
+            <a href="locales.html" class="btn btn-outline btn-lg">📍 Ver locales</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACTO + MAPA REAL ─────────────────────────────── -->
+  <section class="section" id="contacto">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">📍 Visítanos</div>
+        <h2>Te esperamos en nuestro local</h2>
+        <p>Disfruta de nuestros productos recién horneados directamente en tienda.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-lg);align-items:stretch" class="contacto-grid">
+
+        <!-- Mapa Google con link sobre la dirección -->
+        <div class="checkout-card" style="margin:0;padding:0;overflow:hidden;display:flex;flex-direction:column">
+          <div style="padding:var(--gap-md);background:var(--color-cream)">
+            <a href="https://maps.app.goo.gl/gjFgYbgcMAbkMxbf7" target="_blank" rel="noopener"
+               style="display:flex;align-items:flex-start;gap:10px;text-decoration:none;color:inherit;transition:color .2s"
+               onmouseover="this.style.color='var(--color-primary)'"
+               onmouseout="this.style.color=''">
+              <span style="font-size:1.3rem;flex-shrink:0">📍</span>
+              <div style="flex:1">
+                <strong style="display:block;font-size:.95rem;color:var(--color-dark)">Av. Metropolitana II, Trujillo</strong>
+                <span style="font-size:.78rem;color:var(--color-text-lt)">A pocas cuadras del Mall Aventura Plaza · La Libertad, Perú</span>
+                <span style="font-size:.78rem;font-weight:700;color:var(--color-primary);display:inline-block;margin-top:4px">
+                  🗺️ Ver en Google Maps →
+                </span>
+              </div>
+            </a>
+          </div>
+          <iframe
+            src="https://www.google.com/maps?q=-8.0926322,-79.0479639&hl=es&z=16&output=embed"
+            style="width:100%;flex:1;min-height:300px;border:0"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Mapa La Flor — Av. Metropolitana II, Trujillo">
+          </iframe>
+        </div>
+
+        <div class="checkout-card" style="margin:0">
+          <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:900;margin-bottom:var(--gap-md)">💬 Contáctanos</h3>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:var(--gap-md)">
+            <div style="display:flex;align-items:center;gap:10px;font-size:.92rem"><span style="font-size:1.2rem">📞</span> <a href="tel:+51999999999" style="color:var(--color-primary);font-weight:700">+51 999 999 999</a></div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:.92rem"><span style="font-size:1.2rem">📧</span> <a href="mailto:laflor@midominio.com" style="color:var(--color-primary);font-weight:700">laflor@midominio.com</a></div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:.92rem"><span style="font-size:1.2rem">⏰</span> Lun – Dom: 5:00 am – 10:00 pm</div>
+          </div>
+          <h4 style="font-family:var(--font-display);font-size:.95rem;font-weight:800;color:var(--color-dark);margin-bottom:var(--gap-sm)">✉️ Envíanos un mensaje</h4>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <input type="text" class="form-control" placeholder="Tu nombre">
+            <input type="email" class="form-control" placeholder="tu@email.com">
+            <textarea class="form-control" rows="3" placeholder="¿En qué podemos ayudarte?"></textarea>
+            <button class="btn btn-primary btn-full" onclick="UI.toast('Mensaje enviado. ¡Te contactaremos pronto! 😊','success')">
+              Enviar mensaje
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-name">🌹 Panadería Pastelería Cafetería La Flor</div>
+        <div class="footer__slogan">"El sabor de siempre, hecho con amor"</div>
+        <p class="footer__desc">Elaboramos pan artesanal y productos de pastelería con ingredientes frescos y recetas tradicionales en Trujillo.</p>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="locales.html">Locales</a></li>
+          <li><a href="checkout.html">Finalizar pedido</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Productos</h4>
+        <ul>
+          <li><a href="catalogo.html?familia=PANIFICADORA">Panadería</a></li>
+          <li><a href="catalogo.html?grupo=TORTAS">Tortas</a></li>
+          <li><a href="catalogo.html?grupo=BOCADITOS">Bocaditos</a></li>
+          <li><a href="catalogo.html?familia=BEBIDAS">Cafetería</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <div class="footer__contact">
+          <div class="footer__contact-item"><span class="ico">📍</span><span><a href="https://maps.app.goo.gl/gjFgYbgcMAbkMxbf7" target="_blank" style="color:inherit">Av. Metropolitana II, Trujillo →</a></span></div>
+          <div class="footer__contact-item"><span class="ico">⏰</span><span>Lun–Dom: 5:00 am – 10:00 pm</span></div>
+          <div class="footer__contact-item"><span class="ico">📞</span><span>+51 999 999 999</span></div>
+          <div class="footer__contact-item"><span class="ico">📧</span><span>laflor@midominio.com</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span class="footer__copy">© 2025 Panadería Pastelería Cafetería La Flor. Todos los derechos reservados.</span>
+      <div class="footer__socials">
+        <a href="#" title="Facebook">f</a>
+        <a href="#" title="Instagram">in</a>
+        <a href="https://wa.me/51999999999" title="WhatsApp">w</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── MODAL PRODUCTO ─────────────────────────────────────── -->
+<div class="modal-overlay" id="product-modal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal__close" onclick="UI.closeProductModal()">✕</button>
+    <img class="modal__img" id="modal-img" src="" alt="">
+    <div class="modal__body">
+      <span class="modal__family" id="modal-family"></span>
+      <h2 class="modal__name" id="modal-name"></h2>
+      <p class="modal__desc" id="modal-desc"></p>
+      <div class="modal__prices">
+        <div class="modal__price-item">
+          <label>Precio unitario</label>
+          <div class="price" id="modal-price-unit"></div>
+        </div>
+        <div class="modal__price-item" id="modal-mayor-wrap">
+          <label>Precio al por mayor</label>
+          <div class="price" id="modal-price-mayor"></div>
+        </div>
+      </div>
+      <p class="modal__stock" id="modal-stock"></p>
+      <div style="display:flex;gap:var(--gap-md);align-items:center">
+        <div class="product-card__qty" style="background:var(--color-cream-dk)">
+          <button onclick="let i=document.getElementById('modal-qty');i.value=Math.max(1,+i.value-1)">−</button>
+          <input type="number" id="modal-qty" value="1" min="1" style="width:44px">
+          <button onclick="let i=document.getElementById('modal-qty');i.value=+i.value+1">+</button>
+        </div>
+        <button class="btn btn-primary btn-lg" style="flex:1" id="modal-add-btn">🛒 Agregar al carrito</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CARRITO SIDEBAR ─────────────────────────────────────── -->
+<div class="cart-sidebar__backdrop" id="cart-backdrop"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-sidebar__head">
+    <h3>🛒 Tu Carrito</h3>
+    <button id="cart-close-btn" style="font-size:1.3rem;color:var(--color-text-lt);width:32px;height:32px;border-radius:50%;background:var(--color-cream-dk);display:flex;align-items:center;justify-content:center">✕</button>
+  </div>
+  <div class="cart-sidebar__body" id="cart-sidebar-body"></div>
+  <div class="cart-sidebar__foot">
+    <div class="cart-total">
+      <span>Total del pedido</span>
+      <strong id="cart-sidebar-total">S/ 0.00</strong>
+    </div>
+    <a href="checkout.html" class="btn btn-primary btn-full btn-lg">Finalizar pedido →</a>
+    <button onclick="UI.closeCartSidebar();window.location.href='catalogo.html'" class="btn btn-ghost btn-full" style="margin-top:8px">Seguir comprando</button>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<!-- ── SCRIPTS ─────────────────────────────────────────────── -->
+<script src="js/config.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pedidos.js"></script>
+<script src="js/carrito.js"></script>
+<script src="js/promo-popup.js"></script>
+<script src="js/floating-bubble.js"></script>
+<script src="js/hero-slider.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    UI.initNavbar();
+    Carrito.init();
+    Burbuja.init();
+    HeroSlider.init();
+    setTimeout(() => PromoPopup.show(), 1200);
+
+    // Cargar los más vendidos en el grid del home
+    try {
+      const res = await API.getProductos();
+      const masVendidos = (res.productos || []).filter(p => p.MAS_VENDIDO === "SI").slice(0, 4);
+      const grid = document.getElementById("featured-grid");
+      if (grid && masVendidos.length > 0) {
+        window._featuredProducts = masVendidos;
+        grid.innerHTML = masVendidos.map(p => `
+          <div class="product-card">
+            <div class="product-card__img-wrap" onclick="UI.openProductModal(_featuredProducts.find(x=>x.ID_PRODUCTO===${p.ID_PRODUCTO}))">
+              <img src="${p.IMAGEN_PRODUCTO}" alt="${p.NOMBRE_PRODUCTO}" loading="lazy" onerror="this.src='img/placeholder.jpg'">
+              <span class="product-card__badge">⭐ Más vendido</span>
+            </div>
+            <div class="product-card__body">
+              <span class="product-card__family">${p.FAMILIA_PRODUCTO}</span>
+              <p class="product-card__name" onclick="UI.openProductModal(_featuredProducts.find(x=>x.ID_PRODUCTO===${p.ID_PRODUCTO}))">${p.NOMBRE_PRODUCTO}</p>
+              <p class="product-card__desc">${p.DESCRIPCION_PRODUCTO}</p>
+              <div class="product-card__prices">
+                <span class="product-card__price-unit">S/ ${p.PRECIO_VENTA_UNITARIO.toFixed(2)} <span>/ ${p.UNIDAD_VENTA_UNITARIO}</span></span>
+              </div>
+            </div>
+            <div class="product-card__footer">
+              <button class="btn btn-primary btn-full" onclick="Carrito.agregar(_featuredProducts.find(x=>x.ID_PRODUCTO===${p.ID_PRODUCTO}), 1)">🛒 Agregar</button>
+            </div>
+          </div>`).join("");
+      }
+    } catch(e) { console.error(e); }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Pedido Confirmado! — La Flor</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>">
+  <style>
+    @keyframes popIn { 0%{transform:scale(.5);opacity:0} 70%{transform:scale(1.12)} 100%{transform:scale(1);opacity:1} }
+    @keyframes fadeUp { from{transform:translateY(24px);opacity:0} to{transform:translateY(0);opacity:1} }
+    .confirm-icon    { animation: popIn  0.5s ease 0.2s both; }
+    .confirm-card h2 { animation: fadeUp 0.5s ease 0.4s both; }
+    .confirm-card p  { animation: fadeUp 0.5s ease 0.5s both; }
+    .confirm-details { animation: fadeUp 0.5s ease 0.6s both; }
+    .confirm-actions { animation: fadeUp 0.5s ease 0.7s both; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo">
+      <div class="navbar__logo-icon">🌹</div>
+      <div class="navbar__logo-text">
+        <strong>LA FLOR</strong><span>Panadería · Pastelería · Cafetería</span>
+      </div>
+    </a>
+  </div>
+</nav>
+
+<div class="page-content">
+  <section class="section confirm-wrap">
+    <div class="container container-sm">
+      <div class="confirm-card">
+
+        <div class="confirm-icon">✅</div>
+
+        <h2>¡Pedido Confirmado!</h2>
+        <p>Gracias por elegir <strong>La Flor</strong>. Hemos recibido tu pedido y lo estamos preparando con todo el amor del mundo. 🌹</p>
+
+        <div class="confirm-details" style="background:var(--color-cream);border-radius:var(--radius-md);padding:var(--gap-md);margin:var(--gap-md) 0">
+          <div style="font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-lt);margin-bottom:6px">Número de pedido</div>
+          <div class="confirm-order-num" id="confirm-num">LF-#######</div>
+        </div>
+
+        <div id="confirm-summary" class="confirm-details" style="text-align:left;margin-bottom:var(--gap-md)">
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:.88rem">
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--color-text-lt)">Cliente</span><strong id="confirm-nombre">—</strong></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--color-text-lt)">Total pagado</span><strong id="confirm-total" style="color:var(--color-primary);font-size:1rem">—</strong></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--color-text-lt)">Tipo de entrega</span><strong id="confirm-entrega">—</strong></div>
+          </div>
+        </div>
+
+        <!-- Info del local (si es recojo) -->
+        <div id="confirm-local" class="confirm-details" style="display:none;background:rgba(123,45,45,.06);border-radius:var(--radius-md);padding:var(--gap-md);text-align:left;margin-bottom:var(--gap-md)">
+          <div style="font-size:.80rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--color-primary);margin-bottom:8px">📍 Recoge en</div>
+          <div id="confirm-local-info"></div>
+        </div>
+
+        <div class="confirm-details" style="background:rgba(212,168,67,.12);border-radius:var(--radius-md);padding:var(--gap-md);text-align:left;margin-bottom:var(--gap-lg)">
+          <div style="font-size:.80rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--color-accent);margin-bottom:10px">¿Qué sigue?</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;gap:10px;font-size:.85rem"><span>📧</span><span>Recibirás un email de confirmación con los detalles.</span></div>
+            <div style="display:flex;gap:10px;font-size:.85rem"><span>🍞</span><span>Comenzamos a preparar tu pedido de inmediato.</span></div>
+            <div style="display:flex;gap:10px;font-size:.85rem"><span>📞</span><span>Te contactaremos si necesitamos coordinar algo.</span></div>
+          </div>
+        </div>
+
+        <div class="confirm-actions" style="display:flex;flex-direction:column;gap:10px">
+          <a href="catalogo.html" class="btn btn-primary btn-full btn-lg">🛍️ Seguir comprando</a>
+          <a href="https://wa.me/51999999999" target="_blank" class="btn btn-full" style="background:#25D366;color:#fff;padding:12px 24px;border-radius:var(--radius-pill);font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px">
+            💬 Consultar por WhatsApp
+          </a>
+          <a href="index.html" class="btn btn-ghost btn-full">← Volver al inicio</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="js/config.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pedidos.js"></script>
+<script src="js/carrito.js"></script>
+<script src="js/floating-bubble.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    UI.initNavbar();
+    Carrito.init();
+    Burbuja.init();
+    try {
+      const pedido = JSON.parse(sessionStorage.getItem("laflor_pedido") || "{}");
+      if (pedido.numero) document.getElementById("confirm-num").textContent    = pedido.numero;
+      if (pedido.nombre) document.getElementById("confirm-nombre").textContent = pedido.nombre;
+      if (pedido.total)  document.getElementById("confirm-total").textContent  = `S/ ${parseFloat(pedido.total).toFixed(2)}`;
+      if (pedido.tipo_entrega) {
+        document.getElementById("confirm-entrega").textContent =
+          pedido.tipo_entrega === "delivery" ? "🚚 Delivery a domicilio" : "🏪 Recojo en tienda";
+      }
+      // Mostrar info del local si es recojo
+      if (pedido.tipo_entrega === "recojo" && pedido.local_id) {
+        const local = APP_CONFIG.LOCALES.find(l => l.id === pedido.local_id);
+        if (local) {
+          document.getElementById("confirm-local").style.display = "block";
+          document.getElementById("confirm-local-info").innerHTML = `
+            <div style="font-weight:700;margin-bottom:4px">${local.nombre}</div>
+            <div style="font-size:.82rem;color:var(--color-text-lt);margin-bottom:6px">${local.direccion}</div>
+            <div style="font-size:.82rem;color:var(--color-text-lt);margin-bottom:8px">⏰ ${local.horario}</div>
+            <a href="${local.mapsLink}" target="_blank" style="display:inline-block;font-size:.82rem;color:var(--color-primary);font-weight:700">
+              🗺️ Ver en Google Maps →
+            </a>`;
+        }
+      } else if (pedido.tipo_entrega === "delivery" && pedido.direccion) {
+        document.getElementById("confirm-local").style.display = "block";
+        document.getElementById("confirm-local-info").innerHTML = `
+          <div style="font-size:.82rem;color:var(--color-dark)"><strong>Dirección de entrega:</strong></div>
+          <div style="font-size:.82rem;color:var(--color-text-lt);margin-top:4px">${pedido.direccion}</div>`;
+      }
+      sessionStorage.removeItem("laflor_pedido");
+    } catch(e) { console.error(e); }
+  });
+</script>
+</body>
+</html>

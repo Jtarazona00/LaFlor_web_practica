@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo — La Flor Panadería & Pastelería</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo">
+      <div class="navbar__logo-icon">🌹</div>
+      <div class="navbar__logo-text">
+        <strong>LA FLOR</strong>
+        <span>Panadería · Pastelería · Cafetería</span>
+      </div>
+    </a>
+    <nav class="navbar__nav">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html" class="active">Catálogo</a>
+      <a href="locales.html">Locales</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+    <div class="navbar__actions">
+      <button id="cart-toggle-btn" class="cart-btn" title="Ver carrito">
+        🛒 <span class="cart-count hidden">0</span>
+      </button>
+      <button class="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">🏠 Inicio</a>
+  <a href="catalogo.html">🛍️ Catálogo</a>
+  <a href="locales.html">📍 Locales</a>
+  <a href="nosotros.html">💛 Nosotros</a>
+  <a href="index.html#contacto">📞 Contacto</a>
+</div>
+
+<div class="page-content">
+
+  <div class="page-hero">
+    <h1>🛍️ Nuestro Catálogo</h1>
+    <p>Pan fresco, tortas, bocaditos y cafetería — todo hecho con amor en Trujillo</p>
+  </div>
+
+  <section class="category-section">
+    <div class="container">
+      <div class="category-strip" id="category-strip" style="justify-content:center"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="catalog-layout">
+
+        <aside class="filter-sidebar">
+          <h4>🎛️ Filtros</h4>
+
+          <div class="filter-group">
+            <label>Buscar producto</label>
+            <div class="search-bar">
+              <input type="text" id="search-input" class="form-control" placeholder="Ej: pan, torta, café..." style="border-radius:var(--radius-sm)">
+              <span class="search-bar__icon">🔍</span>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-check" style="cursor:pointer">
+              <input type="checkbox" id="filter-mas-vendidos" style="accent-color:var(--color-accent);width:15px;height:15px">
+              <span style="font-size:.88rem;font-weight:700;color:var(--color-text)">⭐ Solo más vendidos</span>
+            </label>
+          </div>
+
+          <div class="filter-group">
+            <label>Familia de producto</label>
+            <div id="filter-familias"></div>
+          </div>
+
+          <div class="filter-group">
+            <label>Grupo / Categoría</label>
+            <div id="filter-grupos"></div>
+          </div>
+
+          <div class="filter-group">
+            <label>Precio máximo unitario</label>
+            <div id="filter-precio-wrap"></div>
+          </div>
+
+          <button id="reset-filters" class="btn btn-outline btn-full btn-sm" style="margin-top:8px">
+            ↺ Limpiar filtros
+          </button>
+        </aside>
+
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--gap-md);flex-wrap:wrap;gap:8px">
+            <span id="result-count" style="font-size:.85rem;color:var(--color-text-lt);font-weight:600">Cargando...</span>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-size:.80rem;color:var(--color-text-lt)">Ordenar:</span>
+              <select id="sort-select" class="form-control" style="padding:6px 12px;font-size:.82rem;width:auto">
+                <option value="default">Por defecto</option>
+                <option value="precio_asc">Precio: menor a mayor</option>
+                <option value="precio_desc">Precio: mayor a menor</option>
+                <option value="nombre">Nombre A–Z</option>
+                <option value="mas_vendido">Más vendidos primero</option>
+              </select>
+            </div>
+          </div>
+          <div class="products-grid" id="products-grid">
+            <div class="product-card"><div class="skeleton" style="height:200px"></div><div class="product-card__body"><div class="skeleton" style="height:12px;margin-bottom:8px"></div><div class="skeleton" style="height:18px;margin-bottom:8px"></div><div class="skeleton" style="height:11px"></div></div></div>
+            <div class="product-card"><div class="skeleton" style="height:200px"></div><div class="product-card__body"><div class="skeleton" style="height:12px;margin-bottom:8px"></div><div class="skeleton" style="height:18px;margin-bottom:8px"></div><div class="skeleton" style="height:11px"></div></div></div>
+            <div class="product-card"><div class="skeleton" style="height:200px"></div><div class="product-card__body"><div class="skeleton" style="height:12px;margin-bottom:8px"></div><div class="skeleton" style="height:18px;margin-bottom:8px"></div><div class="skeleton" style="height:11px"></div></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__bottom" style="border-top:none;padding-top:var(--gap-lg)">
+      <span class="footer__copy">© 2025 Panadería Pastelería Cafetería La Flor · Trujillo, La Libertad</span>
+      <div class="footer__socials">
+        <a href="#" title="Facebook">f</a>
+        <a href="#" title="Instagram">in</a>
+        <a href="https://wa.me/51999999999" title="WhatsApp">w</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="product-modal">
+  <div class="modal">
+    <button class="modal__close" onclick="UI.closeProductModal()">✕</button>
+    <img class="modal__img" id="modal-img" src="" alt="">
+    <div class="modal__body">
+      <span class="modal__family" id="modal-family"></span>
+      <h2 class="modal__name" id="modal-name"></h2>
+      <p class="modal__desc" id="modal-desc"></p>
+      <div class="modal__prices">
+        <div class="modal__price-item">
+          <label>Precio unitario</label>
+          <div class="price" id="modal-price-unit"></div>
+        </div>
+        <div class="modal__price-item" id="modal-mayor-wrap">
+          <label>Al por mayor</label>
+          <div class="price" id="modal-price-mayor"></div>
+        </div>
+      </div>
+      <p class="modal__stock" id="modal-stock"></p>
+      <div style="display:flex;gap:var(--gap-md);align-items:center">
+        <div class="product-card__qty" style="background:var(--color-cream-dk)">
+          <button onclick="let i=document.getElementById('modal-qty');i.value=Math.max(1,+i.value-1)">−</button>
+          <input type="number" id="modal-qty" value="1" min="1" style="width:44px">
+          <button onclick="let i=document.getElementById('modal-qty');i.value=+i.value+1">+</button>
+        </div>
+        <button class="btn btn-primary btn-lg" style="flex:1" id="modal-add-btn">🛒 Agregar al carrito</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cart-sidebar__backdrop" id="cart-backdrop"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-sidebar__head">
+    <h3>🛒 Tu Carrito</h3>
+    <button id="cart-close-btn" style="font-size:1.3rem;color:var(--color-text-lt);width:32px;height:32px;border-radius:50%;background:var(--color-cream-dk);display:flex;align-items:center;justify-content:center">✕</button>
+  </div>
+  <div class="cart-sidebar__body" id="cart-sidebar-body"></div>
+  <div class="cart-sidebar__foot">
+    <div class="cart-total">
+      <span>Total del pedido</span>
+      <strong id="cart-sidebar-total">S/ 0.00</strong>
+    </div>
+    <a href="checkout.html" class="btn btn-primary btn-full btn-lg">Finalizar pedido →</a>
+    <button onclick="UI.closeCartSidebar()" class="btn btn-ghost btn-full" style="margin-top:8px">Seguir comprando</button>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="js/config.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pedidos.js"></script>
+<script src="js/carrito.js"></script>
+<script src="js/catalogo.js"></script>
+<script src="js/floating-bubble.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    UI.initNavbar();
+    Carrito.init();
+    Catalogo.init();
+    Burbuja.init();
+  });
+</script>
+</body>
+</html>
